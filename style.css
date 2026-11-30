@@ -1,0 +1,460 @@
+
+/* =================================
+   LOVEBOX - MAIN STYLESHEET
+================================= */
+
+/* 1. Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #f4a6b8;
+    --dark-pink: #d85b83;
+    --light-pink: #fff0f4;
+    --cream: #fffaf7;
+    --text: #684653;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff0f4,
+        #ffe4ec,
+        #fff7f2
+    );
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* 2. Background Hearts */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.background-hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(216, 91, 131, 0.25);
+    font-size: 30px;
+    animation: floatHeart 12s linear infinite;
+}
+
+.background-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.background-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 3s;
+    font-size: 45px;
+}
+
+.background-hearts span:nth-child(3) {
+    left: 55%;
+    animation-delay: 6s;
+}
+
+.background-hearts span:nth-child(4) {
+    left: 75%;
+    animation-delay: 2s;
+    font-size: 40px;
+}
+
+.background-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 5s;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* 3. Welcome Section */
+
+.welcome-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* 4. Welcome Card */
+
+.welcome-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 55px 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(196, 101, 131, 0.12);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 5. Top Label */
+
+.top-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--dark-pink);
+    background: #fff0f4;
+    padding: 10px 16px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+}
+
+
+/* 6. Gift Icon */
+
+.gift-icon {
+    font-size: 85px;
+    margin-bottom: 20px;
+
+    animation: giftBounce 2s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+
+/* 7. Main Heading */
+
+.welcome-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #704456;
+    margin-bottom: 18px;
+}
+
+
+/* 8. Description */
+
+.description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #927482;
+    margin-bottom: 30px;
+}
+
+
+/* 9. Open Gift Button */
+
+.open-button {
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #ed8ba8,
+        #d85b83
+    );
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(216, 91, 131, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.open-button span {
+    margin-left: 8px;
+}
+
+.open-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(216, 91, 131, 0.4);
+}
+
+.open-button:active {
+    transform: scale(0.96);
+}
+
+
+/* 10. Footer */
+
+.footer-text {
+    margin-top: 35px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #b18b9b;
+}
+
+
+/* 11. Surprise Section */
+
+.surprise-section {
+    display: none;
+    min-height: 70vh;
+    padding: 70px 20px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-content {
+    max-width: 600px;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(196, 101, 131, 0.1);
+}
+
+.small-heading {
+    color: var(--dark-pink);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.section-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.section-content p:last-child {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #927482;
+}
+
+
+/* 12. Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .welcome-card {
+        padding: 45px 22px;
+        border-radius: 25px;
+    }
+
+    .welcome-card h1 {
+        font-size: 34px;
+    }
+
+    .gift-icon {
+        font-size: 70px;
+    }
+
+    .top-label {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .section-content {
+        padding: 30px 20px;
+    }
+
+    .section-content h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* =================================
+   LOVEBOX - INTERACTIVE LOVE LETTER
+================================= */
+
+.letter-container {
+    width: 100%;
+    max-width: 450px;
+    margin: 35px auto 0;
+    position: relative;
+}
+
+/* Envelope Card */
+.envelope {
+    background: linear-gradient(145deg, #fff0f5, #ffe0eb);
+    border: 1px solid #ffd0df;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(220, 80, 130, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+    animation: envelopeBounce 2s infinite;
+}
+
+.envelope p {
+    color: #9b536e;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+@keyframes envelopeBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Read Letter Button */
+.letter-button {
+    background: linear-gradient(135deg, #ed82a8, #d94f83);
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(217, 79, 131, 0.25);
+    transition: all 0.3s ease;
+}
+
+.letter-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 9px 20px rgba(217, 79, 131, 0.35);
+}
+
+/* Letter Content - Hidden Initially */
+.letter-content {
+    display: none;
+    margin-top: 25px;
+    animation: letterAppear 0.8s ease forwards;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Letter Paper */
+.letter-paper {
+    background: #fffdf8;
+    padding: 35px 28px;
+    border-radius: 12px;
+    border: 1px solid #f3dfd0;
+    box-shadow: 0 12px 30px rgba(80, 50, 50, 0.12);
+    text-align: left;
+    line-height: 1.8;
+}
+
+.letter-decoration {
+    color: #e77da1;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.letter-paper h3 {
+    color: #bd5579;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.letter-paper p {
+    color: #66545b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.letter-paper h4 {
+    color: #bd5579;
+    margin-top: 25px;
+    font-size: 15px;
+}
+
+.letter-paper .signature {
+    color: #d94f83;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 600px) {
+    .letter-paper {
+        padding: 25px 20px;
+    }
+}
